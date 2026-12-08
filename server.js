@@ -2,11 +2,12 @@ const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const ROOT = __dirname;
+const DATA_DIR = process.env.DATA_DIR || path.join(ROOT, "data");
 
 function readData(filename) {
-  const file = path.join(ROOT, "data", filename);
+  const file = path.join(DATA_DIR, filename);
   return JSON.parse(fs.readFileSync(file, "utf8"));
 }
 
@@ -50,6 +51,10 @@ const server = http.createServer(function(req, res) {
   return sendJson(res, 404, { error: "Route inconnue" });
 });
 
-server.listen(PORT, function() {
-  console.log("Application disponible sur http://localhost:" + PORT);
-});
+if (require.main === module) {
+  server.listen(PORT, function() {
+    console.log("Application disponible sur http://localhost:" + PORT);
+  });
+}
+
+module.exports = server;
