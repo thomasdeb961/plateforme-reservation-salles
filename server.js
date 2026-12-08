@@ -4,7 +4,14 @@ const path = require("node:path");
 
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT = __dirname;
+const PUBLIC_DIR = path.join(ROOT, "public");
 const DATA_DIR = process.env.DATA_DIR || path.join(ROOT, "data");
+
+const STATIC_FILES = {
+  "/": { file: "index.html", type: "text/html; charset=utf-8" },
+  "/app.js": { file: "app.js", type: "text/javascript; charset=utf-8" },
+  "/style.css": { file: "style.css", type: "text/css; charset=utf-8" }
+};
 
 function readData(filename) {
   const file = path.join(DATA_DIR, filename);
@@ -16,17 +23,17 @@ function sendJson(res, status, data) {
   res.end(JSON.stringify(data, null, 2));
 }
 
-function serveHome(res) {
-  const file = path.join(ROOT, "public", "index.html");
-  res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+function serveStatic(res, entry) {
+  const file = path.join(PUBLIC_DIR, entry.file);
+  res.writeHead(200, { "Content-Type": entry.type });
   res.end(fs.readFileSync(file));
 }
 
 const server = http.createServer(function(req, res) {
   const url = new URL(req.url, "http://localhost");
 
-  if (req.method === "GET" && url.pathname === "/") {
-    return serveHome(res);
+  if (req.method === "GET" && STATIC_FILES[url.pathname]) {
+    return serveStatic(res, STATIC_FILES[url.pathname]);
   }
 
   if (req.method === "GET" && url.pathname === "/api/health") {
