@@ -1,3 +1,4 @@
+const { chevauche } = require("./reservations");
 const HEURE = /^([01]\d|2[0-3]):[0-5]\d$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -28,14 +29,11 @@ function validerRecherche(criteres) {
   return erreurs;
 }
 
-// Une salle est occupee si une de ses reservations partage au moins une minute
-// avec la periode demandee. Des creneaux bout a bout ne sont pas en conflit.
+// Une salle est occupee si une de ses reservations chevauche la periode demandee.
+// La regle de chevauchement est partagee avec la gestion des reservations.
 function estOccupee(salle, reservations, criteres) {
   return reservations.some(function(reservation) {
-    return reservation.roomId === salle.id
-      && reservation.date === criteres.date
-      && reservation.start < criteres.end
-      && criteres.start < reservation.end;
+    return reservation.roomId === salle.id && chevauche(reservation, criteres);
   });
 }
 
