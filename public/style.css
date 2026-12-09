@@ -15,3 +15,14 @@ footer { text-align: center; color: #667788; padding: 25px; }
 .recherche input { padding: 8px; border: 1px solid #c9d3dd; border-radius: 4px; font: inherit; }
 .recherche button { padding: 8px 14px; border: 0; border-radius: 4px; background: #176b87; color: white; cursor: pointer; }
 .resultats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; }
+.formulaire { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 16px; }
+.formulaire label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9em; color: #445566; }
+.formulaire input, .formulaire select { padding: 8px; border: 1px solid #c9d3dd; border-radius: 4px; font: inherit; }
+.actions { display: flex; gap: 8px; align-items: end; }
+button { padding: 8px 14px; border: 0; border-radius: 4px; background: #176b87; color: white; cursor: pointer; }
+.reservation { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.reservation span { flex: 1 1 300px; }
+.reservation button { background: #e4e8ed; color: #263238; }
+.message { min-height: 1.2em; margin: 12px 0 0; }
+.message.succes { color: #1b7a3a; }
+.message.erreur { color: #b3261e; }
