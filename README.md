@@ -22,6 +22,12 @@ Ouvrir ensuite http://localhost:3000
 - GET /api/health
 - GET /api/rooms
 - GET /api/reservations
+- POST /api/reservations : creer une reservation (201, 400 donnees invalides, 409 creneau deja pris)
+- PUT /api/reservations/:id : modifier une reservation (200, 400, 404, 409)
+- DELETE /api/reservations/:id : annuler une reservation (204, 404)
+
+Une salle ne peut pas avoir deux reservations qui se chevauchent le meme jour.
+Des creneaux bout a bout (09:00-12:00 puis 12:00-14:00) sont autorises.
 
 ## Donnees
 
