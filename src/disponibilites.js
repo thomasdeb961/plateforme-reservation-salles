@@ -35,7 +35,7 @@ function estOccupee(salle, reservations, criteres) {
     return reservation.roomId === salle.id
       && reservation.date === criteres.date
       && reservation.start < criteres.end
-      && criteres.start < reservation.end;
+      && criteres.start <= reservation.end;
   });
 }
 
