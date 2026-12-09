@@ -5,7 +5,8 @@ Application pedagogique de gestion des salles d'un centre de formation.
 ## Environnement
 
 - Node.js 20 ou superieur
-- Aucun paquet externe necessaire
+- Aucun paquet externe necessaire pour lancer l'application
+- Outils de developpement (ESLint) installes avec `npm install`
 
 ## Lancement
 
@@ -35,7 +36,18 @@ Des creneaux bout a bout (09:00-12:00 puis 12:00-14:00) sont autorises.
 
 Les donnees de demonstration sont stockees dans le dossier data.
 
-## Evolutions attendues
+## Controles qualite
 
-Le projet constitue une base de travail. Les evolutions fonctionnelles
-sont a definir et a realiser dans le cadre du sujet d'evaluation.
+```bash
+npm install      # installe les outils de developpement
+npm run lint     # analyse statique (ESLint)
+npm run check    # verification de la syntaxe
+npm test         # tests automatises
+```
+
+Ces controles sont executes automatiquement par GitHub Actions
+(.github/workflows/ci.yml) sur chaque Pull Request et chaque push sur main.
+
+## Versions
+
+Voir CHANGELOG.md. Version actuelle : 1.1.0.
