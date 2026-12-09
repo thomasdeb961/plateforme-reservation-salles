@@ -7,7 +7,7 @@
     "start": "node server.js",
     "test": "node --test",
     "lint": "eslint .",
-    "check": "node --check server.js && node --check public/app.js"
+    "check": "node --check server.js && node --check src/reservations.js && node --check public/app.js"
   },
   "engines": {
     "node": "^20.0.0"
