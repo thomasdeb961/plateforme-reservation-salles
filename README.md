@@ -22,6 +22,8 @@ Ouvrir ensuite http://localhost:3000
 - GET /api/health
 - GET /api/rooms
 - GET /api/reservations
+- GET /api/rooms/available?date=AAAA-MM-JJ&start=HH:MM&end=HH:MM&capacity=N :
+  salles libres sur toute la periode et d'une capacite suffisante (200, 400 parametres invalides)
 
 ## Donnees
 
