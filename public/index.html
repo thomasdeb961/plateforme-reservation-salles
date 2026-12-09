@@ -17,6 +17,22 @@
       <div id="rooms" class="grid">Chargement...</div>
     </section>
     <section>
+      <h2 id="titre-formulaire">Nouvelle reservation</h2>
+      <form id="form-reservation" class="formulaire">
+        <label>Salle <select id="champ-salle" required></select></label>
+        <label>Intitule <input id="champ-titre" type="text" maxlength="100" required></label>
+        <label>Date <input id="champ-date" type="date" required></label>
+        <label>Debut <input id="champ-debut" type="time" required></label>
+        <label>Fin <input id="champ-fin" type="time" required></label>
+        <label>Contact <input id="champ-contact" type="email" placeholder="responsable@example.fr" required></label>
+        <div class="actions">
+          <button type="submit" id="bouton-enregistrer">Reserver</button>
+          <button type="button" id="bouton-abandon" hidden>Abandonner la modification</button>
+        </div>
+      </form>
+      <p id="message" class="message" role="status"></p>
+    </section>
+    <section>
       <h2>Reservations existantes</h2>
       <div id="reservations">Chargement...</div>
     </section>
