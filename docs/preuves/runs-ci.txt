@@ -1,0 +1,15 @@
+completed	success	Merge pull request #6 from thomasdeb961/chore/release-1.1.0	CI	main	push	48312010349	17s	2026-12-09T13:24:53Z
+completed	success	chore(release): preparer la version 1.1.0	CI	chore/release-1.1.0	pull_request	48310858508	17s	2026-12-09T13:18:39Z
+completed	success	Merge pull request #5 from thomasdeb961/feature/recherche-disponibilites	CI	main	push	48310229720	17s	2026-12-09T13:15:14Z
+completed	success	feat(disponibilites): rechercher les salles disponibles	CI	feature/recherche-disponibilites	pull_request	48309552600	14s	2026-12-09T13:11:29Z
+completed	success	feat(disponibilites): rechercher les salles disponibles	CI	feature/recherche-disponibilites	pull_request	48307676040	14s	2026-12-09T13:01:02Z
+completed	success	Merge pull request #4 from thomasdeb961/feature/gestion-reservations	CI	main	push	48307026018	17s	2026-12-09T12:57:20Z
+completed	success	feat(disponibilites): rechercher les salles disponibles	CI	feature/recherche-disponibilites	pull_request	48291784083	16s	2026-12-09T11:28:51Z
+completed	failure	feat(disponibilites): rechercher les salles disponibles	CI	feature/recherche-disponibilites	pull_request	48291387761	23s	2026-12-09T11:26:27Z
+completed	success	feat(disponibilites): rechercher les salles disponibles	CI	feature/recherche-disponibilites	pull_request	48291280411	17s	2026-12-09T11:25:48Z
+completed	success	feat(reservations): gerer la creation, la modification et l'annulation	CI	feature/gestion-reservations	pull_request	48289880227	14s	2026-12-09T11:17:31Z
+completed	success	Merge pull request #1 from thomasdeb961/chore/socle-qualite	CI	main	push	48288635889	14s	2026-12-09T11:10:15Z
+completed	success	chore: mettre en place le socle qualite et la CI	CI	chore/socle-qualite	pull_request	48286428370	15s	2026-12-09T10:57:28Z
+completed	success	chore: mettre en place le socle qualite et la CI	CI	chore/socle-qualite	pull_request	48163191646	19s	2026-12-08T21:15:55Z
+completed	failure	chore: mettre en place le socle qualite et la CI	CI	chore/socle-qualite	pull_request	48162369290	13s	2026-12-08T21:11:36Z
+completed	success	chore: mettre en place le socle qualite et la CI	CI	chore/socle-qualite	pull_request	48161519454	14s	2026-12-08T21:07:09Z

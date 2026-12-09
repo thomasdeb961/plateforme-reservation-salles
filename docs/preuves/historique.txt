@@ -1,0 +1,35 @@
+*   2465bcf thomasdeb961 | Merge pull request #6 from thomasdeb961/chore/release-1.1.0
+|\  
+| * 2b01f5a Thomas | chore(release): preparer la version 1.1.0
+|/  
+*   8fa0331 thomasdeb961 | Merge pull request #5 from thomasdeb961/feature/recherche-disponibilites
+|\  
+| * 1989d84 celest6667 | refactor(disponibilites): reutiliser la regle de chevauchement des reservations
+| *   a8aaee0 celest6667 | merge: integrer la gestion des reservations dans la recherche
+| |\  
+| |/  
+|/|   
+* |   ff53378 thomasdeb961 | Merge pull request #4 from thomasdeb961/feature/gestion-reservations
+|\ \  
+| * | f45017d Thomas | docs(readme): documenter l'API de gestion des reservations
+| * | 9d72188 Thomas | feat(interface): creer, modifier et annuler une reservation depuis la page
+| * | b7415e3 Thomas | feat(api): creer, modifier et annuler une reservation
+| * | eac1529 Thomas | feat(reservations): ajouter les regles de validation et de chevauchement
+|/ /  
+| * 4c7a92a celest6667 | Revert "refactor(disponibilites): inclure les bornes des creneaux"
+| * 0cce057 celest6667 | refactor(disponibilites): inclure les bornes des creneaux
+| * 4907b35 celest6667 | docs(readme): documenter la recherche de disponibilites
+| * 7ab3145 celest6667 | feat(interface): ajouter le formulaire de recherche de salles disponibles
+| * 0ef260b celest6667 | feat(api): exposer la recherche de salles disponibles
+| * 50e9f0f celest6667 | feat(disponibilites): rechercher les salles libres selon la date, la periode et la capacite
+|/  
+*   5f88da4 thomasdeb961 | Merge pull request #1 from thomasdeb961/chore/socle-qualite
+|\  
+| * 8e633c9 Thomas | test(api): verifier que les fichiers hors de public ne sont pas servis
+| * 5f8d6e9 Thomas | fix(server): servir les fichiers app.js et style.css
+| * 1306773 Thomas | test(api): verifier les routes de l'API et les fichiers statiques
+| * e5ed04b Thomas | ci: ajouter le workflow d'integration continue
+| * f973c6f Thomas | build: ajouter eslint et les scripts de controle
+| * 37712e9 Thomas | refactor(server): exporter le serveur et rendre le port configurable
+|/  
+* 4c811d1 Cyril Marcq | chore: initialisation de la plateforme de reservation
