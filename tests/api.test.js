@@ -49,3 +49,10 @@ test("une route inconnue renvoie 404", async function() {
   const response = await fetch(baseUrl + "/api/inexistante");
   assert.equal(response.status, 404);
 });
+
+test("les fichiers hors du dossier public ne sont pas accessibles", async function() {
+  for (const route of ["/server.js", "/package.json", "/data/rooms.json"]) {
+    const response = await fetch(baseUrl + route);
+    assert.equal(response.status, 404, route + " ne doit pas etre accessible");
+  }
+});
