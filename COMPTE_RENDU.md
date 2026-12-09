@@ -192,6 +192,12 @@ Le projet de départ ne servait pas ces deux fichiers : la page restait bloquée
 | `4c7a92a` | `git revert` de l'anomalie | ✅ Succès |
 
 Nous avons annulé l'anomalie avec `git revert` plutôt qu'avec `git reset` : la branche était déjà poussée, et l'erreur comme sa correction restent ainsi visibles dans l'historique.
+**Liens directs vers les exécutions de la CI :**
+
+| Démonstration | Échec ❌ | Retour au succès ✅ |
+|---|---|---|
+| Défaut réel des fichiers statiques (PR #1) | [run 48162369290](https://github.com/thomasdeb961/plateforme-reservation-salles/actions/runs/48162369290) | [run 48163191646](https://github.com/thomasdeb961/plateforme-reservation-salles/actions/runs/48163191646) |
+| Anomalie volontaire `<=` (PR #5) | [run 48291387761](https://github.com/thomasdeb961/plateforme-reservation-salles/actions/runs/48291387761) | [run 48291784083](https://github.com/thomasdeb961/plateforme-reservation-salles/actions/runs/48291784083) |
 
 Les résultats de chaque exécution sont consultables dans l'[onglet Actions](https://github.com/thomasdeb961/plateforme-reservation-salles/actions), et sur chaque commit des PR (croix rouge ou coche verte). La liste des exécutions est exportée dans `docs/preuves/runs-ci.txt`.
 
