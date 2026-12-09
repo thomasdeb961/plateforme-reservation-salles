@@ -17,6 +17,17 @@
       <div id="rooms" class="grid">Chargement...</div>
     </section>
     <section>
+      <h2>Rechercher une salle disponible</h2>
+      <form id="form-recherche" class="recherche">
+        <label>Date <input id="recherche-date" type="date" required></label>
+        <label>De <input id="recherche-debut" type="time" required></label>
+        <label>A <input id="recherche-fin" type="time" required></label>
+        <label>Participants <input id="recherche-capacite" type="number" min="1" value="1" required></label>
+        <button type="submit">Rechercher</button>
+      </form>
+      <div id="resultats-recherche" class="resultats"></div>
+    </section>
+    <section>
       <h2 id="titre-formulaire">Nouvelle reservation</h2>
       <form id="form-reservation" class="formulaire">
         <label>Salle <select id="champ-salle" required></select></label>
@@ -39,5 +50,6 @@
   </main>
   <footer>Projet pedagogique - Version initiale</footer>
   <script src="/app.js"></script>
+  <script src="/recherche.js"></script>
 </body>
 </html>

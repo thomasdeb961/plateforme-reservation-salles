@@ -22,6 +22,8 @@ Ouvrir ensuite http://localhost:3000
 - GET /api/health
 - GET /api/rooms
 - GET /api/reservations
+- GET /api/rooms/available?date=AAAA-MM-JJ&start=HH:MM&end=HH:MM&capacity=N :
+  salles libres sur toute la periode et d'une capacite suffisante (200, 400 parametres invalides)
 - POST /api/reservations : creer une reservation (201, 400 donnees invalides, 409 creneau deja pris)
 - PUT /api/reservations/:id : modifier une reservation (200, 400, 404, 409)
 - DELETE /api/reservations/:id : annuler une reservation (204, 404)
