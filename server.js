@@ -1,6 +1,7 @@
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
+const disponibilites = require("./src/disponibilites");
 
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT = __dirname;
@@ -10,7 +11,8 @@ const DATA_DIR = process.env.DATA_DIR || path.join(ROOT, "data");
 const STATIC_FILES = {
   "/": { file: "index.html", type: "text/html; charset=utf-8" },
   "/app.js": { file: "app.js", type: "text/javascript; charset=utf-8" },
-  "/style.css": { file: "style.css", type: "text/css; charset=utf-8" }
+  "/style.css": { file: "style.css", type: "text/css; charset=utf-8" },
+  "/recherche.js": { file: "recherche.js", type: "text/javascript; charset=utf-8" }
 };
 
 function readData(filename) {
@@ -29,6 +31,25 @@ function serveStatic(res, entry) {
   res.end(fs.readFileSync(file));
 }
 
+function rechercherSalles(res, parametres) {
+  const criteres = {
+    date: parametres.get("date"),
+    start: parametres.get("start"),
+    end: parametres.get("end"),
+    capacity: Number(parametres.get("capacity") || 1)
+  };
+  const erreurs = disponibilites.validerRecherche(criteres);
+  if (erreurs.length > 0) {
+    return sendJson(res, 400, { error: "Recherche invalide", details: erreurs });
+  }
+  const resultat = disponibilites.sallesDisponibles(
+    readData("rooms.json"),
+    readData("reservations.json"),
+    criteres
+  );
+  return sendJson(res, 200, resultat);
+}
+
 const server = http.createServer(function(req, res) {
   const url = new URL(req.url, "http://localhost");
 
@@ -38,6 +59,10 @@ const server = http.createServer(function(req, res) {
 
   if (req.method === "GET" && url.pathname === "/api/health") {
     return sendJson(res, 200, { status: "ok" });
+  }
+
+  if (req.method === "GET" && url.pathname === "/api/rooms/available") {
+    return rechercherSalles(res, url.searchParams);
   }
 
   if (req.method === "GET" && url.pathname === "/api/rooms") {
